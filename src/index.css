@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f6f1e8;
+  --color-cream: #efe7da;
+  --color-sand: #e2d5c1;
+  --color-line: #dcd1bf;
+  --color-ink: #201a14;
+  --color-espresso: #221c16;
+  --color-coffee: #352c23;
+  --color-stone: #776c5e;
+  --color-bronze: #9c7c4a;
+  --color-bronze-deep: #7a5c31;
+
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-bronze);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-deep);
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1720px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .rule {
+    display: inline-block;
+    width: 2.25rem;
+    height: 1px;
+    background-color: var(--color-bronze);
+    vertical-align: middle;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.9rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s var(--ease-editorial),
+      color 0.25s var(--ease-editorial),
+      border-color 0.25s var(--ease-editorial);
+  }
+
+  .btn-primary {
+    background-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-bronze-deep);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-ink);
+    border-color: rgba(32, 26, 20, 0.35);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+    background-color: rgba(32, 26, 20, 0.04);
+  }
+
+  .btn-light {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+  }
+  .btn-light:hover {
+    background-color: var(--color-sand);
+  }
+
+  .text-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 0.4rem;
+  }
+  .text-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+  .text-link:hover::after {
+    transform: scaleX(0.55);
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-block: 0.35rem;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-editorial);
+  }
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+    color: var(--color-coffee);
+  }
+
+  .field {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 0.25s var(--ease-editorial);
+    border-radius: 0;
+  }
+  .field::placeholder {
+    color: rgba(119, 108, 94, 0.6);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-bronze-deep);
+  }
+  .field[aria-invalid="true"] {
+    border-bottom-color: #8f3d2e;
+  }
+
+  .media {
+    overflow: hidden;
+    background-color: var(--color-cream);
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.1s var(--ease-editorial);
+  }
+
+  .media-zoom:hover img {
+    transform: scale(1.045);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    transform: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
